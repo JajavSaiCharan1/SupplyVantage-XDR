@@ -9,29 +9,35 @@ import { authorProjects, authorSocials,   aboutOurData, projectRequirements, app
 
 const contributorsResource = async () => {
 	const url = 'https://api.github.com/repos/lissy93/personal-security-checklist/contributors?per_page=100';
-	const response = await fetch(url);
-	if (!response.ok) {
-		throw new Error('Failed to fetch contributors');
+	try {
+		const response = await fetch(url);
+		if (!response.ok) return [];
+		return await response.json();
+	} catch (e) {
+		return [];
 	}
-	return await response.json();
 };
 
 const sponsorsResource = async () => {
 	const url = 'https://github-sponsors.as93.workers.dev/lissy93';
-	const response = await fetch(url);
-	if (!response.ok) {
-		throw new Error('Failed to fetch sponsors');
+	try {
+		const response = await fetch(url);
+		if (!response.ok) return [];
+		return await response.json();
+	} catch (e) {
+		return [];
 	}
-	return await response.json();
 };
 
 const licenseContent = async () => {
 	const url = 'https://raw.githubusercontent.com/Lissy93/awesome-privacy/HEAD/LICENSE';
-	const response = await fetch(url);
-	if (!response.ok) {
-		throw new Error('Failed to fetch license');
+	try {
+		const response = await fetch(url);
+		if (!response.ok) return 'License information temporarily unavailable.';
+		return await response.text();
+	} catch (e) {
+		return 'License information temporarily unavailable.';
 	}
-	return await response.text();
 };
 
 ---
